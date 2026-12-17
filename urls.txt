@@ -1,0 +1,4 @@
+https://restful-booker.herokuapp.com/booking
+https://www.python.org
+https://httpbin.org/status/404
+https://nonexistent.invalid
