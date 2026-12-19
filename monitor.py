@@ -13,6 +13,10 @@ try:
         response = requests.get(url, timeout=10)
         elapsed_ms = response.elapsed.total_seconds() * 1000
         print(f"{url:<{width}}  {response.status_code:>5}  {elapsed_ms:>8.0f}")
-except requests.RequestException as e:
-    print(f"{url:<{width}}  {'ERR':>5}  {'-':>8}  ({type(e).__name__})")
+except requests.exceptions.Timeout:
+        print(f"{url:<{width}}  {'ERR':>5}  {'-':>8}  Unreachable : timeout")
+except requests.exceptions.ConnectionError:
+        print(f"{url:<{width}}  {'ERR':>5}  {'-':>8}  Unreachable : no connection")
+except requests.exceptions.RequestException as e:
+        print(f"{url:<{width}}  {'ERR':>5}  {'-':>8}  Error: {type(e).__name__}")
 
