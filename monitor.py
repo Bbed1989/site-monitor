@@ -23,11 +23,15 @@ def notify(text):
         print("Telegram is not configured, notification skipped")
         return
     try:
-        requests.post(
+        response = requests.post(
             f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
             data={"chat_id": TELEGRAM_CHAT_ID, "text": text},
             timeout=10,
         )
+        if response.ok:
+            print("Telegram notification sent")
+        else:
+            print(f"Telegram notification failed: {response.status_code} {response.text}")
     except requests.exceptions.RequestException as e:
         print(f"Telegram notification failed: {type(e).__name__}")
 
